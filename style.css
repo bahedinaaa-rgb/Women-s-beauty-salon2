@@ -1,0 +1,220 @@
+:root {
+    --primary-color: #d6336c; /* وردي أنثوي غني */
+    --secondary-color: #fce4ec; /* وردي فاتح جداً */
+    --text-color: #333;
+    --bg-color: #fff;
+}
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fffbff; /* خلفية بيضاء بلمسة وردية خفيفة */
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+header {
+    background-color: #fff;
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+/* تحسين القائمة */
+nav {
+    display: flex;
+    align-items: center;
+}
+nav a {
+    margin-right: 15px;
+    margin-left: 15px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+nav a:hover {
+    color: var(--primary-color);
+}
+/* زر القائمة للموبايل */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    padding: 5px;
+}
+.btn-book {
+    background-color: var(--primary-color);
+    background: linear-gradient(45deg, var(--primary-color), #a61e4d);
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(214, 51, 108, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(214, 51, 108, 0.4);
+}
+section {
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    border-bottom: 3px solid var(--secondary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+.offers-container, .reviews-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    width: 250px;
+    border: 1px solid #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.price-list {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: right;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+.price-item:last-child { border-bottom: none; }
+.price-value {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+footer {
+    background-color: #a61e4d; /* لون فوتر متناسق وداكن */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+.map-container {
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* تأثيرات تساقط القلوب والزهور */
+.falling-item {
+    position: fixed;
+    top: -50px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+.effect-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: white;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 10000;
+    transition: all 0.3s;
+}
+.effect-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* استجابة الشاشات (Responsive) */
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        padding: 10px 15px;
+    }
+    .mobile-menu-btn {
+        display: block;
+        order: 3;
+        margin-right: 10px;
+    }
+    .btn-book {
+        order: 2;
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+    .logo {
+        flex-grow: 1;
+        order: 1;
+    }
+    nav {
+        display: none;
+        width: 100%;
+        order: 4;
+        flex-direction: column;
+        background-color: #fff;
+        padding: 15px 0;
+        border-top: 1px solid #f1f1f1;
+        margin-top: 10px;
+    }
+    nav.active {
+        display: flex;
+    }
+    nav a {
+        margin: 10px 0;
+        width: 100%;
+        text-align: center;
+        padding: 5px 0;
+    }
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+}

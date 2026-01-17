@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صالون نسائي للتجميل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">صالون التجميل</div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <nav id="main-nav">
+            <a href="#offers">العروض</a>
+            <a href="#services">الأسعار</a>
+            <a href="#reviews">التقييمات</a>
+            <a href="#contact">اتصل بنا</a>
+        </nav>
+        <a href="#contact" class="btn-book">احجز الآن</a>
+    </header>
+
+    <section id="offers">
+        <h2>باقاتنا الحصرية</h2>
+        <div class="offers-container">
+            <div class="card">
+                <h3>الباقة الفضية</h3>
+                <p>عناية أساسية بالشعر والأظافر</p>
+                <h4 style="color:var(--primary-color)">تبدأ من 60 €</h4>
+            </div>
+            <div class="card">
+                <h3>الباقة الذهبية</h3>
+                <p>عناية متكاملة مع مكياج ناعم</p>
+                <h4 style="color:var(--primary-color)">تبدأ من 90 €</h4>
+            </div>
+            <div class="card">
+                <h3>باقة العروس الماسية</h3>
+                <p>كل ما تحتاجينه ليومك المميز</p>
+                <h4 style="color:var(--primary-color)">تبدأ من 150 €</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>قائمة الأسعار</h2>
+        <div class="price-list">
+            <div class="price-item"><span>قص شعر</span><span class="price-value">25 €</span></div>
+            <div class="price-item"><span>استشوار</span><span class="price-value">20 - 40 €</span></div>
+            <div class="price-item"><span>مكياج سهرة</span><span class="price-value">50 €</span></div>
+            <div class="price-item"><span>مانيكير وباديكير</span><span class="price-value">35 €</span></div>
+            <div class="price-item"><span>صبغة شعر</span><span class="price-value">ابتداءً من 70 €</span></div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2>آراء العميلات</h2>
+        <div class="reviews-grid">
+            <div class="card">
+                <div style="color:#f59e0b">★★★★★</div>
+                <p>"خدمة رائعة وطاقم محترف."</p>
+            </div>
+            <div class="card">
+                <div style="color:#f59e0b">★★★★★</div>
+                <p>"المكان نظيف والأسعار ممتازة."</p>
+            </div>
+            <div class="card">
+                <div style="color:#f59e0b">★★★★☆</div>
+                <p>"تجربة جميلة سأكررها."</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>تواصل معنا</h2>
+        <p><strong>رقم الاتصال:</strong> 01000000000</p>
+        <p><strong>العنوان:</strong> عنوان تجريبي للمحل، وسط المدينة</p>
+        
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950147!2d-73.98513032404069!3d40.7588949713861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.9rem;">&copy; 2023 صالون نسائي للتجميل.</p>
+    </footer>
+
+    <button id="effect-toggle" class="effect-btn" onclick="toggleEffect()">🛑 إيقاف التأثيرات</button>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        /* كود تأثيرات التساقط */
+        let effectInterval;
+        let isEffectRunning = false;
+
+        function createFallingElement() {
+            const elements = ['❤', '🌸', '✨', '💖', '🌷'];
+            const element = document.createElement('div');
+            element.classList.add('falling-item');
+            element.innerText = elements[Math.floor(Math.random() * elements.length)];
+            
+            // مواقع عشوائية
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = Math.random() * 3 + 3 + 's'; // بين 3 و 6 ثواني
+            element.style.fontSize = Math.random() * 20 + 15 + 'px'; // حجم بين 15 و 35
+            
+            document.body.appendChild(element);
+            
+            // حذف العنصر بعد انتهاء الحركة لتخفيف الحمل على المتصفح
+            setTimeout(() => {
+                element.remove();
+            }, 6000);
+        }
+
+        function toggleEffect() {
+            const btn = document.getElementById('effect-toggle');
+            if (isEffectRunning) {
+                clearInterval(effectInterval);
+                isEffectRunning = false;
+                btn.innerText = "🌸 تشغيل التأثيرات";
+            } else {
+                effectInterval = setInterval(createFallingElement, 400); // عنصر جديد كل 400ms
+                isEffectRunning = true;
+                btn.innerText = "🛑 إيقاف التأثيرات";
+            }
+        }
+
+        // تشغيل التأثير تلقائياً عند فتح الموقع
+        toggleEffect();
+    </script>
+</body>
+</html>
